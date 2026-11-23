@@ -172,7 +172,6 @@ require("lazy").setup({
 			require("nvim-tree").setup(opts)
 		end,
 	},
-	"mileszs/ack.vim",
 	"sjl/gundo.vim",
 	"tpope/vim-dispatch",
 	"godlygeek/tabular",
