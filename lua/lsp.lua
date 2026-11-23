@@ -78,6 +78,24 @@ vim.lsp.config("pyright", {
 		},
 	},
 })
+
+vim.lsp.config("clangd", {
+	settings = {
+		clangd = {
+			root_markers = { ".svn", ".git", "compile_commands.json", "Makefile" },
+			cmd = {
+				"/home/cjdev/.local/share/nvim/mason/packages/clangd/clangd_22.1.6/bin/clangd",
+				"--background-index",
+				"--background-index-priority=background",
+				"--pch-storage=memory",
+				"--log=verbose",
+				"--completion-style=detailed",
+				"--limit-results=20",
+			},
+		},
+	},
+})
 vim.lsp.enable("lua_ls")
 vim.lsp.enable("intelephense")
 vim.lsp.enable("pyright")
+vim.lsp.enable("clangd")

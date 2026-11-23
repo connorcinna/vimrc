@@ -257,7 +257,6 @@ require("lazy").setup({
 	},
 	{
 		"Kurren123/mssql.nvim",
-		dependencies = { "folke/which-key.nvim" },
 		config = function()
 			require("mssql").setup({
 				keymap_prefix = "<leader>m",
