@@ -40,7 +40,7 @@ end, { noremap = true, silent = true, desc = "goto last error" })
 -- useful file expansion keybinds
 
 vim.keymap.set("n", "<Leader>yp", function()
-	vim.fn.setreg("+", vim.fn.expand("%:p:."))
+	vim.fn.setreg("+", vim.fn.expand("%:p"))
 end, { desc = "copy full path of current file to external clipboard" })
 
 local function getcwd()
