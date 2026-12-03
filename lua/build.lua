@@ -102,6 +102,8 @@ function build.copy()
 			{ auto_close = true, pty = true },
 			{ title = choice.title }
 		)
+		vim.env.SSH_ASKPASS = ""
+		vim.env.SSH_ASKPASS_REQUIRE = ""
 	end)
 end
 
