@@ -211,7 +211,6 @@ require("lazy").setup({
 			})
 		end,
 	},
-	"ntpeters/vim-better-whitespace",
 	-- snippets and autocomplete
 	"L3MON4D3/LuaSnip",
 	"saadparwaiz1/cmp_luasnip",

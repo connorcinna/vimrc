@@ -55,6 +55,15 @@ require("lualine").setup({
 		section_separators = "",
 		refresh = {
 			statusline = 2000,
+			events = {
+				"WinEnter",
+				"BufEnter",
+				"BufWritePost",
+				"SessionLoadPost",
+				"FileChangedShellPost",
+				"VimResized",
+				"Filetype",
+			},
 		},
 	},
 	globalstatus = true,
