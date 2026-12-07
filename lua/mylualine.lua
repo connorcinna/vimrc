@@ -51,6 +51,7 @@ end
 
 require("lualine").setup({
 	options = {
+        theme = "lackluster",
 		component_separators = "",
 		section_separators = "",
 		refresh = {
@@ -115,7 +116,7 @@ require("lualine").setup({
 				end,
 			},
 		},
-		lualine_y = { require("mssql").lualine_component },
+		lualine_y = {},
 		lualine_z = {},
 	},
 	inactive_sections = {
@@ -123,7 +124,7 @@ require("lualine").setup({
 		lualine_b = {},
 		lualine_c = { { "filename", path = 1 } },
 		lualine_x = { "encoding", "fileformat", "filetype", "location" },
-		lualine_y = { require("mssql").lualine_component },
+		lualine_y = {},
 		lualine_z = {},
 	},
 	extensions = { "mason" },
