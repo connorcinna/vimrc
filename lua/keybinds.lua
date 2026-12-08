@@ -128,3 +128,20 @@ vim.api.nvim_create_user_command("WipeUnlisted", function()
 		end
 	end
 end, {})
+
+-- filetype specific keybinds
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "qf",
+	callback = function()
+		vim.keymap.set("n", "dd", function()
+			local qf_list = vim.fn.getqflist()
+			local line = vim.fn.line(".")
+			if #qf_list > 0 then
+				table.remove(qf_list, line)
+				vim.fn.setqflist(qf_list, "r")
+				vim.fn.cursor(math.min(line, #qf_list), 1)
+			end
+		end, { buffer = true, silent = true })
+	end,
+})

@@ -3,6 +3,7 @@ local capabilities = require("cmp_nvim_lsp").default_capabilities()
 vim.lsp.config("*", {
 	root_markers = { ".git", ".svn" },
 	capabilities = capabilities,
+	on_attach = on_attach,
 })
 if WorkConfig.enabled then
 	local roslyn_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "mason", "packages", "roslyn", "libexec")
@@ -63,6 +64,7 @@ vim.lsp.config("pyright", {
 	settings = {
 		pyright = {
 			root_markers = { ".svn", ".git" },
+			root_dir = vim.loop.cwd(),
 		},
 		python = {
 			analysis = {
