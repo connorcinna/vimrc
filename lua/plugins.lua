@@ -233,18 +233,16 @@ require("lazy").setup({
 			"akinsho/bufferline.nvim",
 			version = "*",
 			dependencies = "nvim-tree/nvim-web-devicons",
+			lazy = false,
+			priority = 1000,
 			config = function()
 				require("bufferline").setup({
 					options = {
 						mode = "tabs",
 						style_preset = require("bufferline").style_preset.default,
+						themable = true,
 						show_close_icon = false,
-					},
-					highlights = {
-						tab_selected = {
-							fg = "#000000",
-							bg = "#080808",
-						},
+						show_buffer_close_icons = false,
 					},
 				})
 			end,
@@ -257,13 +255,3 @@ require("lazy").setup({
 })
 
 vim.notify = require("notify")
-require("lackluster").setup({
-	lazy = false,
-	priority = 1000,
-})
-
--- have to call setup() again to change colors
-require("lackluster").setup({
-	tweak_color = { gray8 = "#646464" },
-})
-vim.cmd.colorscheme("lackluster")
