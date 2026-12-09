@@ -2,3 +2,4 @@ runtime
 share
 bin
 lib
+lua\work_config.lua

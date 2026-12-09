@@ -1,3 +1,4 @@
+-- lua\work_config.lua is not checked in to VC, it must be provided locally
 WorkConfig = require("work_config")
 -- MUST load options before plugins so that `mapleader` is set
 require("options")
