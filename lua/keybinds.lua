@@ -76,27 +76,11 @@ vim.keymap.set("n", "<Leader>oc", function()
 	vim.cmd("edit " .. vim.env.MYVIMRC)
 end, { noremap = true, silent = true, desc = "open configuration dir" })
 
--- work keybinds
-
-if WorkConfig.enabled then
-	-- build work projects
-	local build = require("build")
-	vim.keymap.set("n", "<Leader>b", function()
-		build.run()
-	end, { noremap = true, silent = true, desc = "build work projects" })
-	vim.keymap.set("n", "<Leader>bc", function()
-		build.copy()
-	end, { noremap = true, silent = true, desc = "copy work projects" })
-	-- open unity, assuming the cwd is CorePresentation
-	vim.keymap.set("n", "<Leader>u", function()
-		vim.system({
-			"powershell.exe",
-			"-NoProfile",
-			"-Command",
-			"start ../CorePresentation/Assets/CorePresentation.unity",
-		})
-	end, { noremap = true, silent = true, desc = "open Unity project" })
-end
+vim.keymap.set("n", "<Leader>ot", function()
+	local buf = vim.api.nvim_create_buf(false, true)
+	vim.api.nvim_open_win(buf, true, { split = "right", win = 0 })
+	vim.cmd("terminal")
+end, { noremap = true, silent = true, desc = "open terminal" })
 
 -- debugging
 local dap = require("dap")

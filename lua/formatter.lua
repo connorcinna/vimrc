@@ -3,10 +3,11 @@
 local my_python_cmd = "python"
 local my_python_args = { "-m", "black", "-q", "-" }
 
-if WorkConfig.enabled then
+if vim.fn.has("win32") == 1 then
 	my_python_cmd = "cmd.exe"
 	my_python_args = { "/c", "python", "-m", "black", "-q", "-" }
 end
+
 require("conform").setup({
 	formatters_by_ft = {
 		lua = { "stylua" },
