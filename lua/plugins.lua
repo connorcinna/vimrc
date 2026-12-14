@@ -196,7 +196,7 @@ require("lazy").setup({
 		{
 			"goolord/alpha-nvim",
 			config = function()
-				require("alpha").setup(require("myalpha").config)
+				require("alpha").setup(require("alpha-config").config)
 				vim.api.nvim_create_autocmd("TabNewEntered", {
 					callback = function()
 						require("alpha").start()
