@@ -76,11 +76,27 @@ vim.keymap.set("n", "<Leader>oc", function()
 	vim.cmd("edit " .. vim.env.MYVIMRC)
 end, { noremap = true, silent = true, desc = "open configuration dir" })
 
+-- open terminal keybinds
 vim.keymap.set("n", "<Leader>ot", function()
+	vim.cmd("terminal")
+end, { noremap = true, silent = true, desc = "open terminal in current window" })
+
+vim.keymap.set("n", "<Leader>otn", function()
+	vim.api.nvim_open_tabpage(0, true, { after = -1 })
+	vim.cmd("terminal")
+end, { noremap = true, silent = true, desc = "open terminal in new tab" })
+
+vim.keymap.set("n", "<Leader>ots", function()
+	local buf = vim.api.nvim_create_buf(false, true)
+	vim.api.nvim_open_win(buf, true, { split = "below", win = 0 })
+	vim.cmd("terminal")
+end, { noremap = true, silent = true, desc = "open terminal in new horizontal split below" })
+
+vim.keymap.set("n", "<Leader>otv", function()
 	local buf = vim.api.nvim_create_buf(false, true)
 	vim.api.nvim_open_win(buf, true, { split = "right", win = 0 })
 	vim.cmd("terminal")
-end, { noremap = true, silent = true, desc = "open terminal" })
+end, { noremap = true, silent = true, desc = "open terminal in new vertical split to the right" })
 
 -- debugging
 local dap = require("dap")
