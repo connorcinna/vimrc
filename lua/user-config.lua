@@ -22,7 +22,6 @@ end
 
 local function write_config()
 	local config_json = json.encode(config)
-	print("writing this to file: " .. config_json)
 	local file = io.open(USER_CONFIG_FILE, "w")
 	if file then
 		file:write(config_json)
@@ -79,7 +78,24 @@ else
 	prompt_input()
 end
 
+if config.environment then
+	for k, v in pairs(config.environment) do
+		vim.env[k] = v
+	end
+end
+
+if config.opt then
+	for k, v in pairs(config.opt) do
+		vim.opt[k]:prepend(v)
+	end
+end
+
+if config.cwd then
+	vim.api.nvim_set_current_dir(config.cwd)
+end
+
 if dirty_config then
 	write_config()
 end
+
 return config

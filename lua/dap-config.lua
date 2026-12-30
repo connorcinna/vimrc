@@ -1,7 +1,7 @@
 local dap = require("dap")
 
 -- C# and Unity
-if WorkConfig.enabled then
+if UserConfig.work then
 	dap.adapters.coreclr = {
 		type = "executable",
 		command = vim.fn.stdpath("data") .. "\\mason\\bin\\netcoredbg.cmd",

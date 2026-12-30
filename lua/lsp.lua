@@ -5,7 +5,7 @@ vim.lsp.config("*", {
 	capabilities = capabilities,
 	on_attach = on_attach,
 })
-if WorkConfig.enabled then
+if UserConfig.work then
 	local roslyn_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "mason", "packages", "roslyn", "libexec")
 
 	vim.lsp.config("roslyn", {

@@ -146,7 +146,7 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
-if WorkConfig.enabled then
+if UserConfig.work then
 	-- build work projects
 	local build = require("build")
 	vim.keymap.set("n", "<Leader>b", function()
