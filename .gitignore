@@ -3,3 +3,5 @@ share
 bin
 lib
 lua/work_config.lua
+lua/work-config.lua
+.user-config.json

@@ -145,3 +145,24 @@ vim.api.nvim_create_autocmd("FileType", {
 		end, { buffer = true, silent = true })
 	end,
 })
+
+if WorkConfig.enabled then
+	-- build work projects
+	local build = require("build")
+	vim.keymap.set("n", "<Leader>b", function()
+		build.run()
+	end, { noremap = true, silent = true, desc = "build work projects" })
+	vim.keymap.set("n", "<Leader>bc", function()
+		build.copy()
+	end, { noremap = true, silent = true, desc = "copy work projects" })
+
+	-- open unity, assuming the cwd is CorePresentation
+	vim.keymap.set("n", "<Leader>u", function()
+		vim.system({
+			"powershell.exe",
+			"-NoProfile",
+			"-Command",
+			"start ../CorePresentation/Assets/CorePresentation.unity",
+		})
+	end, { noremap = true, silent = true, desc = "open Unity project" })
+end
