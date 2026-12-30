@@ -97,7 +97,15 @@ vim.lsp.config("clangd", {
 		},
 	},
 })
+vim.lsp.config("rust_analyzer", {
+	settings = {
+		rust_analyzer = {
+			root_markers = { ".svn", ".git", "Cargo.toml" },
+		},
+	},
+})
 vim.lsp.enable("lua_ls")
 vim.lsp.enable("intelephense")
 vim.lsp.enable("pyright")
 vim.lsp.enable("clangd")
+vim.lsp.enable("rust_analyzer")
